@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import VesiclePublication from '../../components/VesiclePublication.astro';
+import { vesicleProject } from '../../data/vesicle';
+---
+<SiteLayout
+  title="Neural Vesicle Solver for the Helfrich Model | Yousef Rohanizadegan"
+  description="A continuous neural phase-field solver for three-dimensional vesicle equilibria in the constrained Helfrich model."
+>
+  <div class="hero project-hero">
+    <div>
+      <a href="/#projects">← Research projects</a>
+      <h1>{vesicleProject.title}<span>.</span></h1>
+      <p class="lead">Computing three-dimensional equilibrium vesicle shapes with a continuous neural phase field.</p>
+    </div>
+    <figure class="schematic">
+      <svg viewBox="0 0 420 360" role="img" aria-label="Wireframe ellipsoid representing a membrane interface"><defs><radialGradient id="g" cx="30%" cy="25%" r="80%"><stop stop-color="#a7f3d0"/><stop offset=".55" stop-color="#168b83"/><stop offset="1" stop-color="#123b4a"/></radialGradient></defs><g transform="translate(210 174) rotate(-28)"><ellipse rx="106" ry="143" fill="url(#g)"/>{Array.from({length:13},(_,i)=><ellipse rx={8+i*8} ry="143" fill="none" stroke="#d0fff5" stroke-width=".65" opacity=".48"/>)}{Array.from({length:17},(_,i)=>{const y=-132+i*16.5;return <ellipse cy={y} rx={106*Math.sqrt(1-(y/143)**2)} ry={12*Math.sqrt(1-(y/143)**2)} fill="none" stroke="#d0fff5" stroke-width=".65" opacity=".48"/>})}</g></svg>
+      <figcaption>Membrane schematic · Illustrative zero level set, φ(r) = 0</figcaption>
+    </figure>
+  </div>
+
+  <section id="overview">
+    <h2>Research overview</h2>
+    <p>The solver represents a three-dimensional phase field as a continuous neural function. It optimizes the network parameters to minimize Helfrich bending energy at prescribed membrane surface area and enclosed volume.</p>
+  </section>
+
+  <section id="motivation">
+    <h2>Scientific motivation</h2>
+    <p>A lipid vesicle can adopt different equilibrium shapes as its enclosed volume changes relative to its surface area. A diffuse interface describes this deformable membrane implicitly in a three-dimensional domain. This lets the solver evaluate candidate shapes without constructing a surface mesh or prescribing a symmetry.</p>
+  </section>
+
+  <section id="formulation">
+    <h2>Mathematical formulation</h2>
+    <p>The field φ<sub>θ</sub>(x, y, z) takes values near +1 inside the vesicle and −1 outside. Its zero level set defines the membrane surface. In the phase-field formulation, the bending energy E, surface area A, and enclosed volume V are expressed as integrals over the computational domain.</p>
+    <p class="equation">Minimize E[φ<sub>θ</sub>] over θ, subject to A[φ<sub>θ</sub>] = A<sub>0</sub> and V[φ<sub>θ</sub>] = V<sub>0</sub>.</p>
+    <p>The targets A<sub>0</sub> and V<sub>0</sub> set the global constraints. The bending energy density uses the field and its spatial Laplacian.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>Neural network architecture</h2>
+    <p>The public PyTorch implementation uses a fully connected feedforward network. Three inputs encode the spatial coordinates. Two hidden layers with 20 and 10 sigmoid units feed a single hyperbolic tangent output that gives the phase-field value.</p>
+  </section>
+
+  <section id="optimization">
+    <h2>Automatic differentiation and variational optimization</h2>
+    <p>PyTorch automatic differentiation computes the spatial gradient and Laplacian of the phase field. Differentiating the resulting variational objective with respect to the network parameters gives the gradients for optimization. Lagrange multipliers couple the objective to the discrepancies between the computed and target area and volume.</p>
+  </section>
+
+  <section id="integration">
+    <h2>Numerical integration</h2>
+    <p>The solver evaluates the energy, area, and volume densities at points in a three-dimensional box and approximates their integrals with weighted sums. The public implementation includes evenly spaced Cartesian sampling and a Riemann-sum check for trained fields.</p>
+  </section>
+
+  <section id="results">
+    <h2>Numerical results</h2>
+    <p>The paper discusses axisymmetric and non-axisymmetric equilibrium shapes.</p>
+    {/* Add original research figures here when ready for publication. */}
+  </section>
+
+  <section id="publication">
+    <h2>Associated publication</h2>
+    <VesiclePublication />
+  </section>
+
+  <section id="source">
+    <h2>GitHub source code</h2>
+    <p>The repository contains the PyTorch solver and a saved model used to initialize the phase field for a spherical vesicle.</p>
+    <a href={vesicleProject.repo}>View source code on GitHub ↗</a>
+  </section>
+</SiteLayout>
+
+<style>
+  .project-hero { padding-block: 58px 48px; }
+  .schematic { text-align: center; }
+  .schematic svg { display: block; margin: auto; }
+  .schematic figcaption { font-size: 14px; }
+  section > p { max-width: 72ch; }
+  .equation {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  @media (max-width: 700px) {
+    .schematic svg { max-width: 260px; }
+  }
+</style>

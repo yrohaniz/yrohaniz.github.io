@@ -1,0 +1,12 @@
+---
+import { portfolioAuthor } from '../data/publications';
+
+interface Props {
+  authors: readonly string[];
+}
+
+const { authors } = Astro.props;
+---
+{authors.map((author, index) => (
+  <>{index === 0 ? '' : index === authors.length - 1 ? ' and ' : ', '}{author === portfolioAuthor ? <strong>{author}</strong> : author}</>
+))}
