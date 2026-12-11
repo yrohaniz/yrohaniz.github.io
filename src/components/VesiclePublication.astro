@@ -1,0 +1,10 @@
+---
+import PublicationAuthors from './PublicationAuthors.astro';
+import { vesiclePublication } from '../data/publications';
+
+const { authors, title, journal, volume, issue, pages, year, url } = vesiclePublication;
+---
+<p><PublicationAuthors {authors} />, “{title},” <cite>{journal}</cite> {volume} ({issue}), {pages} ({year}).</p>
+<div class="project-links">
+  <a href={url}>Read the paper ↗</a>
+</div>

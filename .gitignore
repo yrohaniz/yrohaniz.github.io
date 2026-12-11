@@ -1,0 +1,17 @@
+node_modules/
+/dist/
+/.astro/
+.cache/
+.vite/
+.npm/
+coverage/
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

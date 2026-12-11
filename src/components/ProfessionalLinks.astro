@@ -1,0 +1,76 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import GitHub from '../assets/profiles/github.svg';
+import GoogleScholar from '../assets/profiles/googlescholar.svg';
+import LinkedIn from '../assets/profiles/linkedin.svg';
+import CV from '../assets/profiles/cv.svg';
+import { profile } from '../data/profile';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const cvFile = resolve('public', profile.cvPath.slice(1));
+const cvUrl = profile.cvApproved && existsSync(cvFile) ? profile.cvPath : null;
+const destinations = [
+  { label: 'GitHub', href: profile.github, Icon: GitHub },
+  { label: 'View academic CV (PDF)', href: cvUrl, Icon: CV },
+  { label: 'Google Scholar', href: profile.googleScholar, Icon: GoogleScholar },
+  { label: 'LinkedIn', href: profile.linkedIn, Icon: LinkedIn },
+];
+---
+<ul class:list={['profiles', { compact }]} aria-label="Professional profiles and CV" role="list">
+  {destinations.map(({ label, href, Icon }) => (
+    <li>
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer"
+           aria-label={`${label} (opens in a new tab)`} title={label}>
+          <Icon aria-hidden="true" focusable="false" />
+        </a>
+      ) : (
+        <span role="img" aria-label={`${label} unavailable`} title={`${label} unavailable`}>
+          <Icon aria-hidden="true" focusable="false" />
+        </span>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    --icon-size: 27px;
+  }
+
+  .profiles.compact { --icon-size: 21px; }
+
+  .profiles a, .profiles li > span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 7px;
+    color: var(--accent);
+  }
+
+  .profiles li > span { color: var(--muted); }
+
+  .profiles a:hover, .profiles a:focus-visible {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .profiles a:focus-visible { outline-offset: 1px; }
+
+  .profiles :global(svg) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentColor;
+  }
+</style>

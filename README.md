@@ -1,7 +1,9 @@
 # Personal research portfolio
 
-Node.js 22 recommended. Run `npm install`, then `npm run dev` to preview locally. Run `npm run build` for a production build.
+Use Node.js 22.24.0 to match GitHub Actions. Run `npm ci`, then `npm run dev` to preview locally. Run `npm run build` for a production build.
 
-Create a public GitHub repository named `yrohaniz.github.io`, upload the contents of this directory, and select Settings → Pages → Source → GitHub Actions. Run the deployment workflow if needed.
+GitHub Pages uses the GitHub Actions workflow in `.github/workflows/deploy.yml`.
 
-Before publishing: verify the publication title and biographical wording; replace the illustrative membrane graphic with an approved research figure if desired; add CV, contact and scholarly profile links when available. The site currently uses a single-page layout. KaTeX and MDX are not installed yet.
+The homepage presents research, projects, and publications. The neural vesicle solver has a dedicated page at `/projects/neural-vesicle-solver/`.
+
+Update the list of public pages in public/sitemap.xml when adding or removing routes.
